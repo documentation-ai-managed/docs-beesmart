@@ -1,0 +1,185 @@
+---
+title: Integrations with Beesmart
+description: Extend Beesmart's functionality by connecting it to third-party services, sensors, and automation tools.
+---
+
+## Overview
+
+Connect Beesmart to sensors, webhooks, APIs, and popular apps to build a complete beehive monitoring ecosystem. You receive real-time data from hardware sensors, trigger alerts via webhooks, pull data through APIs for custom dashboards, and automate workflows with third-party services.
+
+<Columns cols={2}>
+  <Card title="Sensors" icon="zap" href="#sensor-hardware">
+    Compatible hardware for temperature, humidity, and hive weight.
+  </Card>
+  <Card title="Webhooks" icon="link" href="#webhooks">
+    Instant notifications for hive events.
+  </Card>
+  <Card title="API" icon="code" href="#api-endpoints">
+    Fetch data for your apps.
+  </Card>
+  <Card title="Apps" icon="plug" href="#third-party">
+    Zapier, Slack, and more.
+  </Card>
+</Columns>
+
+## Sensor Hardware Compatibility
+
+Beesmart supports standard IoT sensors for beehive monitoring. Connect devices via MQTT or HTTP to send data to `https://api.beesmart.com/v1/sensors`.
+
+| Sensor Type | Protocol | Example Models | Metrics |
+|-------------|----------|----------------|---------|
+| Temperature/Humidity | MQTT | DHT22, BME280 | Temp, Humidity |
+| Hive Weight | HTTP | HX711 Load Cell | Weight (kg) |
+| Intrusion Detection | MQTT | PIR Motion | Motion Events |
+
+<Callout kind="tip">
+  Calibrate sensors in the Beesmart dashboard before deployment. Use `beehive-1` as your device ID.
+</Callout>
+
+## Webhook Configurations
+
+Set up webhooks in the Beesmart dashboard to receive alerts for low battery, high temperature, or hive disturbances.
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    Navigate to Dashboard > Alerts > Webhooks. Click "New Webhook".
+  </Step>
+  <Step title="Configure URL" icon="link">
+    Enter your endpoint: `https://your-webhook-url.com/beesmart`.
+  </Step>
+  <Step title="Select Events" icon="bell">
+    Choose events like `temperature-high` or `battery-low`.
+  </Step>
+  <Step title="Test & Save" icon="check-circle">
+    Send test payload and save.
+  </Step>
+</Steps>
+
+Handle incoming payloads with this structure:
+
+<CodeGroup tabs="Node.js,Python">
+  ```javascript
+  app.post('/beesmart', (req, res) => {
+    const { event, hiveId, temperature } = req.body;
+    if (event === 'temperature-high') {
+      // Send SMS or email
+      console.log(`Alert: Hive ${hiveId} at ${temperature}°C`);
+    }
+    res.status(200).send('OK');
+  });
+  ```
+  ```python
+  from flask import Flask, request
+  app = Flask(__name__)
+
+  @app.route('/beesmart', methods=['POST'])
+  def webhook():
+      data = request.json
+      event, hive_id, temp = data['event'], data['hiveId'], data['temperature']
+      if event == 'temperature-high':
+          print(f"Alert: Hive {hive_id} at {temp}°C")
+      return 'OK', 200
+  ```
+</CodeGroup>
+
+## API Endpoints for Custom Apps
+
+Integrate with Beesmart's REST API at `https://api.beesmart.com/v1`. Authenticate using Bearer tokens.
+
+<Request tabs="cURL,JavaScript" show-lines="true">
+  ```bash
+  curl -X GET https://api.beesmart.com/v1/hives/123/sensors \
+    -H "Authorization: Bearer YOUR_TOKEN" \
+    -H "Content-Type: application/json"
+  ```
+  ```javascript
+  const response = await fetch('https://api.beesmart.com/v1/hives/123/sensors', {
+    headers: {
+      'Authorization': 'Bearer YOUR_TOKEN',
+      'Content-Type': 'application/json'
+    }
+  });
+  const data = await response.json();
+  ```
+</Request>
+
+<Response tabs="200">
+  ```json
+  {
+    "hiveId": "123",
+    "sensors": [
+      {
+        "type": "temperature",
+        "value": 35.2,
+        "unit": "°C",
+        "timestamp": "2024-10-15T12:00:00Z"
+      },
+      {
+        "type": "humidity",
+        "value": 65,
+        "unit": "%",
+        "timestamp": "2024-10-15T12:00:00Z"
+      }
+    ]
+  }
+  ```
+</Response>
+
+<ParamField path="hiveId" param-type="string" required="true">
+  Unique hive identifier from your dashboard.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token obtained from Beesmart dashboard.
+</ParamField>
+
+## Third-Party App Connections
+
+Connect Beesmart to automation tools using native integrations or Zapier.
+
+<Tabs>
+  <Tab title="Zapier" icon="zap">
+    Create a Zap with Beesmart webhook as trigger.
+    
+    <CodeGroup tabs="Zapier Setup">
+      ```json
+      Trigger: Webhooks by Zapier (Catch Hook)
+      URL: From Beesmart webhook
+      Action: Send Slack message or email
+      ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Slack" icon="message-circle">
+    Use incoming webhooks for alerts.
+    
+    ```bash
+    curl -X POST https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK \
+      -H 'Content-type: application/json' \
+      --data '{
+        "text": "🐝 Hive 123: Temperature high at 38°C!"
+      }'
+    ```
+  </Tab>
+  <Tab title="IFTTT" icon="plug">
+    Webhook applet receives Beesmart events and runs actions like phone notifications.
+  </Tab>
+</Tabs>
+
+<Callout kind="info">
+  Review rate limits: 100 requests/minute for API, 10 webhooks/hour per hive. Monitor usage in dashboard.
+</Callout>
+
+<Expandable title="Advanced: Custom MQTT Bridge" default-open="false">
+  For bulk sensor data, set up an MQTT broker bridge.
+  
+  ```javascript
+  const mqtt = require('mqtt');
+  const client = mqtt.connect('mqtt://your-broker.com');
+  
+  client.on('message', (topic, message) => {
+    if (topic === 'beesmart/hive/123/temperature') {
+      // Forward to Beesmart API
+    }
+  });
+  ```
+</Expandable>

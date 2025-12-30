@@ -1,0 +1,132 @@
+---
+title: Introduction to Beesmart
+description: Discover Beesmart, the beehive monitoring platform that empowers beekeepers with real-time insights into hive health and productivity.
+---
+
+## Overview
+
+Beesmart provides a comprehensive beehive monitoring platform that tracks key metrics like temperature, humidity, weight, and bee activity in real time. You gain actionable insights to optimize hive health, prevent issues like swarming or starvation, and boost honey production. Deploy sensors effortlessly and access data via a intuitive dashboard at `https://dashboard.example.com`.
+
+## Key Features
+
+Beesmart stands out with powerful tools tailored for modern beekeeping. Explore the core capabilities below.
+
+<Columns cols={3}>
+
+<Card title="Real-Time Monitoring" icon="zap" href="#real-time-monitoring">
+
+Track hive temperature, humidity, weight, and activity 24/7. Receive data every `{5}` minutes for timely decisions.
+
+</Card>
+
+<Card title="Smart Alerts" icon="alert-triangle" href="#smart-alerts">
+
+Get instant notifications for anomalies like low weight or high temperature via email, SMS, or webhooks to `https://your-webhook-url.com/webhook`.
+
+</Card>
+
+<Card title="Advanced Analytics" icon="bar-chart-3" href="#analytics">
+
+Analyze trends with charts and reports. Predict swarming or queen health using AI-driven insights.
+
+</Card>
+
+</Columns>
+
+## Benefits for Beekeepers
+
+You save time and reduce hive losses by up to `{50%}` with Beesmart. Early detection of problems like varroa mites or poor ventilation prevents colony collapse. Scale your apiary effortlessly—manage multiple hives from one dashboard. Integrate with existing tools via our REST API at `https://api.example.com`.
+
+<Callout kind="tip">
+
+Start with a single hive to see immediate value, then expand as needed.
+
+</Callout>
+
+## Quick Start Guide
+
+Get up and running in minutes. Follow these steps to monitor your first hive.
+
+<Steps>
+
+<Step title="Create Account" icon="user-plus">
+
+Visit `https://dashboard.example.com/signup` and register with your email. Verify your account to access the dashboard.
+
+</Step>
+
+<Step title="Install Sensor" icon="download">
+
+Order a Beesmart sensor and attach it to your hive. Power it via solar or battery.
+
+```
+Position sensor at hive entrance for accurate bee traffic data.
+```
+
+</Step>
+
+<Step title="Connect Device" icon="settings">
+
+In the dashboard, add your device ID. The sensor connects via `{LTE}` or Wi-Fi automatically.
+
+<CodeGroup tabs="JavaScript,cURL">
+
+```javascript
+const response = await fetch('https://api.example.com/devices', {
+  method: 'POST',
+  headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` },
+  body: JSON.stringify({ deviceId: 'hive-123' })
+});
+```
+
+```bash
+curl -X POST https://api.example.com/devices \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -d '{"deviceId": "hive-123"}'
+```
+
+</CodeGroup>
+
+</Step>
+
+<Step title="View Data" icon="eye">
+
+Navigate to your hive dashboard. Monitor live metrics and set up alerts.
+
+</Step>
+
+</Steps>
+
+```mermaid
+graph LR
+    A[Sensor] --> B[Beesmart Cloud]
+    B --> C[Dashboard]
+    B --> D[Alerts]
+    C --> E[Analytics]
+```
+
+## Next Steps
+
+Dive deeper into Beesmart.
+
+<Columns cols={2}>
+
+<Card title="Quickstart" icon="rocket" href="/quickstart">
+
+Complete hardware setup and first data sync.
+
+</Card>
+
+<Card title="Authentication" icon="lock" href="/authentication">
+
+Secure your API access with keys and tokens.
+
+</Card>
+
+</Columns>
+
+<Expandable title="Need Help?" default-open="true">
+
+Visit our [help center](/help-center) or contact support@beesmart.com. Common issues include sensor placement and network connectivity.
+
+</Expandable>

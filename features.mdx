@@ -1,0 +1,146 @@
+---
+title: Core Features of Beesmart
+description: Learn about the essential tools in Beesmart for tracking hive conditions, receiving alerts, and analyzing data.
+---
+
+## Overview
+
+Beesmart provides comprehensive monitoring for your beehives. You track environmental conditions, bee activity, and hive health in real time. Set up alerts for critical changes and export data for analysis. These features help you maintain healthy colonies efficiently.
+
+<Callout kind="info">
+  Connect your sensors to the Beesmart dashboard at `https://dashboard.example.com` to start monitoring.
+</Callout>
+
+## Key Features
+
+Explore the core capabilities with these overview cards.
+
+<Columns cols={2}>
+  <Card title="Environmental Tracking" icon="thermometer-sun" href="#environmental-tracking">
+    Monitor temperature and humidity in real time.
+  </Card>
+  <Card title="Hive Activity" icon="activity" href="#hive-activity">
+    Track weight changes and bee entrance activity.
+  </Card>
+  <Card title="Alerts" icon="bell" href="#alerts">
+    Receive custom notifications for anomalies.
+  </Card>
+  <Card title="Data Export" icon="download" href="#data-export">
+    Generate reports and export datasets.
+  </Card>
+</Columns>
+
+## Environmental Tracking
+
+Monitor temperature and humidity inside your hives continuously. Beesmart samples data every 5 minutes and visualizes trends on the dashboard.
+
+```mermaid
+graph LR
+    A[Sensor] --> B[Beesmart API]
+    B --> C[Dashboard]
+    C --> D[You]
+```
+
+<Tabs>
+  <Tab title="Dashboard View" icon="monitor">
+    Access live charts showing current readings. Temperature appears as a line graph with thresholds at `20°C` to `35°C`.
+  </Tab>
+  <Tab title="API Access" icon="code">
+    Fetch data programmatically.
+
+    <CodeGroup tabs="JavaScript,Python">
+      ```javascript
+      const response = await fetch('https://api.example.com/v1/hives/123/sensors?type=temp-humidity', {
+        headers: { Authorization: `Bearer ${YOUR_API_KEY}` }
+      });
+      const data = await response.json();
+      console.log(data.current.temp); // e.g., 28.5
+      ```
+      ```python
+      import requests
+      response = requests.get(
+        'https://api.example.com/v1/hives/123/sensors?type=temp-humidity',
+        headers={'Authorization': f'Bearer {YOUR_API_KEY}'}
+      )
+      data = response.json()
+      print(data['current']['temp'])  # e.g., 28.5
+      ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+## Hive Activity Monitoring
+
+Track hive weight and bee activity at the entrance. Weight sensors detect nectar collection patterns, while activity counters log bee traffic.
+
+Use the API to retrieve activity summaries:
+
+<ParamField path="hiveId" param-type="string" required="true">
+  Your hive identifier, e.g., `hive-abc123`.
+</ParamField>
+
+<ParamField query="period" param-type="string" required="false">
+  Time range: `day`, `week`, or `month`. Defaults to `day`.
+</ParamField>
+
+<ResponseField name="weight" field-type="number">
+  Current hive weight in kg.
+</ResponseField>
+
+<ResponseField name="activityCount" field-type="number">
+  Bees entering/exiting per hour.
+</ResponseField>
+
+## Customizable Alerts
+
+Set thresholds for any metric. You configure rules like "alert if temperature `>35°C`" or "weight drops `<5kg` overnight."
+
+<Steps>
+  <Step title="Create Rule" icon="plus">
+    Navigate to Alerts in the dashboard and click "New Rule."
+  </Step>
+  <Step title="Select Metric" icon="settings">
+    Choose temperature, humidity, weight, or activity.
+  </Step>
+  <Step title="Set Threshold" icon="slider">
+    Define conditions, e.g., `>35°C` for 30 minutes.
+  </Step>
+  <Step title="Choose Notification" icon="bell">
+    Enable email, SMS, or webhook to `https://your-webhook-url.com/beesmart`.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Test alerts with the "Simulate" button to verify setup.
+</Callout>
+
+## Data Export and Reporting
+
+Export historical data as CSV or PDF reports. Generate basic analytics like average daily weight gain.
+
+<Expandable title="Advanced Export Options" default-open="false">
+
+For API-based exports:
+
+<Request tabs="cURL,JavaScript">
+  ```bash
+  curl -X GET "https://api.example.com/v1/hives/123/export?format=csv&start=2024-01-01&end=2024-01-31" \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    --output hive-data.csv
+  ```
+  ```javascript
+  const url = 'https://api.example.com/v1/hives/123/export?format=csv&start=2024-01-01&end=2024-01-31';
+  const response = await fetch(url, {
+    headers: { Authorization: `Bearer ${YOUR_API_KEY}` }
+  });
+  const blob = await response.blob();
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'hive-data.csv';
+  link.click();
+  ```
+</Request>
+
+</Expandable>
+
+These features integrate seamlessly. Start with [environmental tracking](#environmental-tracking) to baseline your hives.

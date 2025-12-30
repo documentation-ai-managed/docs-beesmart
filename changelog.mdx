@@ -1,0 +1,151 @@
+---
+title: Beesmart Changelog
+description: Review the latest updates, new features, and improvements in Beesmart to stay informed on platform changes.
+---
+
+## Recent Releases
+
+Track the evolution of Beesmart with our detailed release notes. You receive notifications for major updates via email and the dashboard at `https://dashboard.example.com/notifications`.
+
+<Callout kind="info">
+  Enable changelog subscriptions in your account settings to get instant alerts on new releases.
+</Callout>
+
+<Update label="2024-10-15" description="v1.3.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time bee activity monitoring with acoustic sensors detecting queen piping and swarming patterns.
+- Introduced humidity and weight scale integration for comprehensive hive health tracking.
+
+## Improvements
+
+- Enhanced dashboard visualizations with customizable charts for temperature, humidity, and bee traffic.
+- Optimized API response times by `>30%` for high-volume sensor data queries.
+
+## Bug Fixes
+
+- Fixed intermittent sync issues with IoT gateway devices.
+- Resolved notification delays during peak hive inspection hours.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.2.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- New alert system for low honey reserves and varroa mite detection thresholds.
+- Integrated weather API overlays showing rainfall impact on hive ventilation.
+
+## Bug Fixes
+
+- Corrected data export failures for CSV and PDF reports larger than 10MB.
+- Patched authentication token refresh errors in mobile apps.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.1.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Launched predictive analytics for swarm risk using machine learning models on historical data.
+- Added multi-hive management dashboard supporting up to 50 apiaries per account.
+
+## Breaking Changes
+
+- Updated API v2 endpoints; migrate from `/v1/hives` to `/v2/apiaries`.
+
+## Bug Fixes
+
+- Fixed geolocation drift in hive mapping views.
+
+</Update>
+
+## Upcoming Features
+
+Preview what's next for Beesmart to plan your monitoring strategy.
+
+<Columns cols={3}>
+  <Card title="AI Swarm Prediction" icon="zap" href="#swarm-prediction">
+    Advanced ML models forecast swarming with 95% accuracy.
+  </Card>
+  <Card title="Drone Integration" icon="radio-tower" href="#drone">
+    Live video feeds from compatible drones for visual inspections.
+  </Card>
+  <Card title="Community Sharing" icon="users" href="#community">
+    Share anonymized data with beekeeper networks.
+  </Card>
+</Columns>
+
+## Upgrade Your Installation
+
+Follow these steps to update your Beesmart client libraries and ensure compatibility.
+
+<Steps>
+  <Step title="Check Compatibility" icon="check-circle">
+
+    Verify your current version:
+
+````bash
+beesmart-cli --version
+````
+
+  </Step>
+  <Step title="Update CLI" icon="download">
+
+    <Tabs>
+      <Tab title="npm" icon="package">
+````bash
+npm install -g @beesmart/cli@latest
+````
+      </Tab>
+      <Tab title="Homebrew" icon="apple">
+````bash
+brew upgrade beesmart-cli
+````
+      </Tab>
+    </Tabs>
+
+  </Step>
+  <Step title="Reconfigure Sensors" icon="settings">
+
+    Run reconfiguration for new features:
+
+````bash
+beesmart-cli configure --api-key YOUR_API_KEY --hives all
+````
+
+    Replace `YOUR_API_KEY` with your key from `https://dashboard.example.com/api-keys`.
+
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Test updates in a staging hive first. Visit [Quickstart](/quickstart) for full setup details.
+</Callout>
+
+## API Migration Guide
+
+For v1.1.0 breaking changes, use this example to switch endpoints.
+
+<CodeGroup tabs="JavaScript,Python">
+````javascript
+// Old v1
+const oldData = await fetch('https://api.example.com/v1/hives/123');
+
+// New v2
+const newData = await fetch('https://api.example.com/v2/apiaries/123');
+````
+````python
+# Old v1
+import requests
+old_data = requests.get('https://api.example.com/v1/hives/123')
+
+# New v2
+new_data = requests.get('https://api.example.com/v2/apiaries/123')
+````
+</CodeGroup>
+
+<ParamField path="apiaryId" param-type="string" required="true">
+  Unique apiary identifier (replaces `hiveId`).
+</ParamField>
